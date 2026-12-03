@@ -1,0 +1,155 @@
+[
+  {
+    "action": "grant-desk",
+    "data": {
+      "desk": "operator",
+      "revision": 1,
+      "allow": ["field"],
+      "deny": []
+    },
+    "expect": {
+      "desk": "operator",
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "rec-lark",
+      "version": 1,
+      "caption": "Lark vendor notice schedule",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "supplier": "lark",
+        "kind": "termination",
+        "unit": "days",
+        "amount": "30",
+        "starts": "2026-09-01",
+        "ends": "2027-01-01",
+        "section": "Lark 8.4"
+      }
+    },
+    "expect": {
+      "source": "rec-lark",
+      "version": 1
+    }
+  },
+  {
+    "action": "publish-source",
+    "data": {
+      "source": "add-mink",
+      "version": 1,
+      "caption": "Mink supplementary notice schedule",
+      "effective": 0,
+      "expires": 750000,
+      "audience": "field",
+      "details": {
+        "supplier": "mink",
+        "kind": "termination",
+        "unit": "days",
+        "amount": "20",
+        "starts": "2026-09-01",
+        "ends": "2027-01-01",
+        "section": "Mink 2.1"
+      }
+    },
+    "expect": {
+      "source": "add-mink",
+      "version": 1
+    }
+  },
+  {
+    "action": "open-meeting",
+    "data": {
+      "desk": "operator",
+      "meeting": "m1",
+      "capacity": 3,
+      "as_of": "2026-10-20",
+      "candidates": ["lark", "mink"],
+      "at": 600000,
+      "agreements": [
+        {"agreement": "addendum-a", "sources": ["add-mink"]}
+      ]
+    },
+    "expect": {
+      "meeting": "m1",
+      "capacity": 3
+    }
+  },
+  {
+    "action": "recommend-meeting",
+    "data": {
+      "desk": "operator",
+      "meeting": "m1",
+      "recommendation": "r1",
+      "at": 600000
+    },
+    "expect": {
+      "state": "open",
+      "suppliers": ["lark", "mink"]
+    }
+  },
+  {
+    "action": "ratify-agreement",
+    "data": {
+      "desk": "operator",
+      "meeting": "m1",
+      "agreement": "addendum-a",
+      "outcome": "rejected",
+      "at": 600001
+    },
+    "expect": {
+      "agreement": "addendum-a",
+      "state": "rejected"
+    }
+  },
+  {
+    "action": "sign-meeting",
+    "data": {
+      "desk": "operator",
+      "meeting": "m1",
+      "recommendation": "r1",
+      "at": 600002
+    },
+    "error": 410
+  },
+  {
+    "action": "recommend-meeting",
+    "data": {
+      "desk": "operator",
+      "meeting": "m1",
+      "recommendation": "r2",
+      "at": 600002
+    },
+    "expect": {
+      "state": "open",
+      "suppliers": ["lark"]
+    }
+  },
+  {
+    "action": "sign-meeting",
+    "data": {
+      "desk": "operator",
+      "meeting": "m1",
+      "recommendation": "r2",
+      "at": 600003
+    },
+    "expect": {
+      "state": "signed",
+      "suppliers": ["lark"]
+    }
+  },
+  {
+    "action": "read-meeting",
+    "data": {
+      "desk": "operator",
+      "meeting": "m1",
+      "at": 600004
+    },
+    "expect": {
+      "slots": {"capacity": 3, "used": 1, "remaining": 2}
+    }
+  }
+]

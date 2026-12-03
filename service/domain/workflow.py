@@ -1,6 +1,7 @@
 """Bind operations for the CLI and HTTP entry points."""
 
 from . import clause_editions, buyer_access, term_comparison, comparison_notes, review_outbox
+from . import meeting_plan
 
 
 def configure(db):
@@ -8,6 +9,7 @@ def configure(db):
     buyer_access.configure(db)
     comparison_notes.configure(db)
     review_outbox.configure(db)
+    meeting_plan.configure(db)
 
 
 ACTIONS = {
@@ -33,6 +35,11 @@ ACTIONS = {
     "cancel-delivery": review_outbox.cancel,
     "delivery-history": review_outbox.history,
     "reconcile-deliveries": review_outbox.reconcile,
+    "open-meeting": meeting_plan.create,
+    "ratify-agreement": meeting_plan.ratify,
+    "recommend-meeting": meeting_plan.recommend,
+    "sign-meeting": meeting_plan.sign,
+    "read-meeting": meeting_plan.read,
 }
 
 # Permission checks and publication invalidation always use live state.

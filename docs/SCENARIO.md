@@ -24,3 +24,22 @@
 | 18 | `answer-diff` | changed |
 | 19 | `block-desk` | blocked |
 | 20 | `read-answer` | HTTP 403 |
+
+# 采购约谈计划演示
+
+在新数据库中运行 `python3 -m service --db state/meeting.sqlite3 demo --scenario fixtures/meeting.json`。
+演示覆盖：待核补充协议成立与否都求出最短解约通知期的最小约谈集合，晚到的核定记录使旧推荐失效，
+重新推荐后签收，回读仍见签收时的名额占用。
+
+| 步骤 | 动作 | 预期响应字段 |
+| --- | --- | --- |
+| 1 | `grant-desk` | desk, revision |
+| 2 | `publish-source` | source, version |
+| 3 | `publish-source` | source, version |
+| 4 | `open-meeting` | meeting, capacity |
+| 5 | `recommend-meeting` | state, suppliers |
+| 6 | `ratify-agreement` | agreement, state |
+| 7 | `sign-meeting` | HTTP 410 |
+| 8 | `recommend-meeting` | state, suppliers |
+| 9 | `sign-meeting` | state, suppliers |
+| 10 | `read-meeting` | slots |
